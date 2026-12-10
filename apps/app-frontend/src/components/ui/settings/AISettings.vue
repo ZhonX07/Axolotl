@@ -1417,16 +1417,24 @@ onMounted(async () => {
                                 </p>
                             </div>
                             <Button
+                                v-tooltip="formatMessage(messages.copyCode)"
                                 type="quiet"
-                                :title="formatMessage(messages.copyCode)"
+                                :aria-label="formatMessage(messages.copyCode)"
                                 @click="copyOAuthCode"
                             >
                                 <CopyIcon />
                             </Button>
                             <Button
+                                v-tooltip="
+                                    formatMessage(
+                                        oauthChecking
+                                            ? messages.checkingAuthorization
+                                            : messages.checkAuthorization,
+                                    )
+                                "
                                 type="quiet"
                                 :disabled="oauthChecking"
-                                :title="
+                                :aria-label="
                                     formatMessage(
                                         oauthChecking
                                             ? messages.checkingAuthorization
@@ -1438,8 +1446,9 @@ onMounted(async () => {
                                 <RefreshCwIcon :class="{ 'animate-spin': oauthChecking }" />
                             </Button>
                             <Button
+                                v-tooltip="formatMessage(messages.openAuthorization)"
                                 type="quiet"
-                                :title="formatMessage(messages.openAuthorization)"
+                                :aria-label="formatMessage(messages.openAuthorization)"
                                 @click="openOAuthAuthorization"
                             >
                                 <ExternalIcon />
@@ -1505,8 +1514,9 @@ onMounted(async () => {
                             </div>
                             <Button
                                 v-if="model.source === 'custom'"
+                                v-tooltip="formatMessage(messages.clearKey)"
                                 type="quiet"
-                                :title="formatMessage(messages.clearKey)"
+                                :aria-label="formatMessage(messages.clearKey)"
                                 @click="removeModel(model.id)"
                             >
                                 <TrashIcon />

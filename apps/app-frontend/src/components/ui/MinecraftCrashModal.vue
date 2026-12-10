@@ -1552,8 +1552,8 @@ defineExpose({
                             aria-hidden="true"
                         />
                         <span
+                            v-tooltip="exportedDiagnosticPath"
                             class="min-w-0 flex-1 truncate text-sm text-[var(--color-text-default)]"
-                            :title="exportedDiagnosticPath"
                         >
                             {{
                                 formatMessage(messages.exportDiagnosticSaved, {

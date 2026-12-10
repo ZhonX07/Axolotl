@@ -195,8 +195,8 @@ onMounted(() => {
             </div>
             <div
                 v-if="store.activeJobs.length"
+                v-tooltip="formatMessage(messages.backgroundRunning)"
                 class="background-badge"
-                :title="formatMessage(messages.backgroundRunning)"
             >
                 <span class="live-dot" />
                 <span>{{ formatMessage(messages.backgroundRunning) }}</span>
@@ -265,7 +265,7 @@ onMounted(() => {
                                 :key="source.sourcePath"
                                 class="source-row"
                             >
-                                <span class="source-path" :title="source.sourcePath">
+                                <span v-tooltip="source.sourcePath" class="source-path">
                                     {{ source.sourcePath }}
                                 </span>
                                 <span class="source-count"

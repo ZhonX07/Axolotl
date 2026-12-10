@@ -124,14 +124,14 @@
                         <FileIcon class="size-5 shrink-0 text-brand-orange" aria-hidden="true" />
                         <span class="flex min-w-0 flex-1 flex-col gap-0.5">
                             <span
+                                v-tooltip="item.expectedRelativePath"
                                 class="truncate font-medium text-[var(--color-text-primary)]"
-                                :title="item.expectedRelativePath"
                             >
                                 {{ fileNameFromPath(item.expectedRelativePath) }}
                             </span>
                             <code
+                                v-tooltip="item.expectedRelativePath"
                                 class="truncate text-xs text-[var(--color-text-tertiary)]"
-                                :title="item.expectedRelativePath"
                             >
                                 {{ item.expectedRelativePath }}
                             </code>

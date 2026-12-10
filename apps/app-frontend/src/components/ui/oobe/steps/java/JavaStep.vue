@@ -382,8 +382,8 @@ async function onDownloaded(job: { job_id?: string } | null | undefined) {
                                 {{ detailOf(java) }}
                             </span>
                             <span
+                                v-tooltip="java.path"
                                 class="truncate text-xs text-[var(--color-text-tertiary)]"
-                                :title="java.path"
                                 >{{ java.path }}</span
                             >
                             <template #trailing>

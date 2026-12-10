@@ -41,8 +41,8 @@ async function pickFile() {
         </Button>
         <span
             v-if="path"
+            v-tooltip="path"
             class="selected-path min-w-0 overflow-hidden flex-1 text-[var(--color-text-primary)] text-[0.78rem] truncate"
-            :title="path"
             >{{ path }}</span
         >
         <span

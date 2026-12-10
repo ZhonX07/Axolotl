@@ -286,9 +286,9 @@ function onStartLongPress(instanceId: string) {
                 />
                 <span
                     v-else
+                    v-tooltip="groupName"
                     data-testid="instance-group-name"
                     class="min-w-0 truncate text-base font-semibold text-[var(--color-text-default)] select-none"
-                    :title="groupName"
                 >
                     {{
                         isFavorites

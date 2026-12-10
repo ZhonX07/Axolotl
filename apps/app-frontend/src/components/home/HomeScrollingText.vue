@@ -87,9 +87,9 @@ onBeforeUnmount(() => {
 <template>
     <span
         ref="viewport"
+        v-tooltip="text"
         class="home-scrolling-text relative block min-w-0 flex-1 overflow-hidden"
         :class="{ 'is-scrolling': shouldScroll }"
-        :title="text"
     >
         <span ref="track" class="relative flex w-max gap-8 whitespace-nowrap">
             <span ref="content" class="shrink-0" :class="{ 'px-2': shouldScroll }">{{ text }}</span>

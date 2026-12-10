@@ -1,11 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Axolotl Team
 // SPDX-License-Identifier: GPL-3.0-only
 
+import '@modrinth/ui/directives/tooltip-styles.ts'
+
 import {
     provideI18n,
     provideNotificationManager,
     providePopupNotificationManager,
 } from '@modrinth/ui'
+import { tooltipDirective } from '@modrinth/ui/directives/tooltip.ts'
 import { createPinia } from 'pinia'
 import { afterEach, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
@@ -222,7 +225,7 @@ async function mountTitlebar(withActionBar = false) {
         },
     })
     const wrapper = await mountThemed(Harness, {}, 'light', {
-        global: { plugins: [router, createPinia()], directives: { tooltip: () => {} } },
+        global: { plugins: [router, createPinia()], directives: { tooltip: tooltipDirective } },
     })
     cleanup.push(() => wrapper.unmount())
     return { wrapper, router, width }
@@ -280,7 +283,14 @@ it('keeps navigation and all active actions inside the window with long names', 
     await waitFor(() => wrapper.find('a[href="/instance/demo"]').exists())
     const instanceLink = wrapper.get('a[href="/instance/demo"]').element as HTMLElement
     const header = wrapper.getComponent(AppTitlebar).element as HTMLElement
-    expect(instanceLink.title).toBe(fixture.instanceName)
+    expect(instanceLink.hasAttribute('title')).toBe(false)
+    instanceLink.dispatchEvent(new MouseEvent('mouseenter'))
+    await waitFor(() => !!instanceLink.getAttribute('aria-describedby'), {
+        label: 'instance tooltip',
+    })
+    const tooltip = document.getElementById(instanceLink.getAttribute('aria-describedby')!)
+    expect(tooltip?.textContent).toContain(fixture.instanceName)
+    instanceLink.dispatchEvent(new MouseEvent('mouseleave'))
     expect(instanceLink.scrollWidth).toBeGreaterThan(instanceLink.clientWidth)
     expect(instanceLink.getBoundingClientRect().width).toBeLessThanOrEqual(192)
     const initialFontSize = document.documentElement.style.fontSize

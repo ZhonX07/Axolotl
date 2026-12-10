@@ -396,7 +396,7 @@ onBeforeUnmount(() => {
                         {{ formatMessage(messages.positionEstimated) }}
                     </p>
                     <ul class="my-2 pl-4">
-                        <li v-for="(item, index) in match.items" :key="index" :title="item.id">
+                        <li v-for="(item, index) in match.items" :key="index" v-tooltip="item.id">
                             {{ labels.item(item.id) }} ×{{ item.count
                             }}<span
                                 v-for="enchantment in item.enchantments"

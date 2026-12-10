@@ -211,7 +211,7 @@ defineExpose({
             @mouseenter="showEditIcon"
             @mouseleave="hideEditIcon"
         >
-            <span class="min-w-0 truncate" :class="iconTextClass" :title="model || displayValue">
+            <span v-tooltip="model || displayValue" class="min-w-0 truncate" :class="iconTextClass">
                 {{ displayValue }}
             </span>
             <span
@@ -236,16 +236,16 @@ defineExpose({
         </div>
         <button
             v-else-if="activationMode === 'text'"
+            v-tooltip="model || displayValue"
             type="button"
             class="flex w-full max-w-full items-center gap-2 truncate border-0 bg-transparent p-0 text-left text-inherit transition-colors hover:text-brand focus-visible:text-[var(--color-text-primary)] [font:inherit]"
             :class="buttonClass"
             :aria-label="`${editLabel}: ${displayValue}`"
-            :title="model || displayValue"
             @click="startEditing"
         >
             <span class="min-w-0 truncate">{{ displayValue }}</span>
         </button>
-        <span v-else class="min-w-0 truncate" :title="model || displayValue">
+        <span v-else v-tooltip="model || displayValue" class="min-w-0 truncate">
             {{ displayValue }}
         </span>
     </div>

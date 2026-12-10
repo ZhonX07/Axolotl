@@ -167,12 +167,12 @@
         </IconButton>
         <input
             v-model="jumpInputValue"
+            v-tooltip="jumpLimitHint"
             class="ml-1 h-8 w-12 rounded-full border border-solid border-surface-4 bg-surface-3 px-2 text-center text-sm text-[var(--color-text-primary)] outline-none transition-colors hover:border-brand focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-brand-shadow"
             type="number"
             inputmode="numeric"
             min="1"
             :max="jumpCeiling ?? undefined"
-            :title="jumpLimitHint"
             :placeholder="formatMessage(messages.goToPagePlaceholder)"
             :aria-label="formatMessage(messages.goToPage)"
             :disabled="loading"

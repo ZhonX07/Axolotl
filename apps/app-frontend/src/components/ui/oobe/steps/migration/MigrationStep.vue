@@ -415,8 +415,8 @@ async function linkFolder(choice: string, origin: AddedFolder['origin']) {
                                 }}
                             </span>
                             <span
+                                v-tooltip="group.root"
                                 class="truncate text-xs text-[var(--color-text-tertiary)]"
-                                :title="group.root"
                                 >{{ group.root }}</span
                             >
                         </span>
@@ -448,8 +448,8 @@ async function linkFolder(choice: string, origin: AddedFolder['origin']) {
                             @update:model-value="(value: boolean) => setGroup(group, value)"
                         />
                         <span
+                            v-tooltip="group.launcher.path"
                             class="min-w-0 truncate text-xs text-[var(--color-text-tertiary)]"
-                            :title="group.launcher.path"
                             >{{ group.launcher.path }}</span
                         >
                         <span class="ml-auto shrink-0 text-sm text-[var(--color-text-tertiary)]">

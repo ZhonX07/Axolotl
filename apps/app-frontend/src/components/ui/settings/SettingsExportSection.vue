@@ -479,16 +479,16 @@ async function importPendingArchive(danger: ImportDanger) {
                     </th>
                     <td class="border-0 border-t border-solid border-surface-4 py-2 pr-3 align-top">
                         <span
+                            v-tooltip="settingValue(entry.before)"
                             class="line-clamp-4 break-all font-mono text-xs text-[var(--color-text-default)]"
-                            :title="settingValue(entry.before)"
                         >
                             {{ settingValue(entry.before) }}
                         </span>
                     </td>
                     <td class="border-0 border-t border-solid border-surface-4 py-2 align-top">
                         <span
+                            v-tooltip="settingValue(entry.after)"
                             class="line-clamp-4 break-all font-mono text-xs text-[var(--color-text-default)]"
-                            :title="settingValue(entry.after)"
                         >
                             {{ settingValue(entry.after) }}
                         </span>

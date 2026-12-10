@@ -421,13 +421,13 @@ const listMaxHeight = computed(() => `${panelHeight.value - 120}px`)
                                     <!-- Entry content -->
                                     <div class="min-w-0 flex-1">
                                         <div
+                                            v-tooltip="entry.key"
                                             class="font-mono text-[12px] leading-relaxed text-[var(--color-text-default)] truncate"
-                                            :title="entry.key"
                                             v-html="highlightMatch(entry.key, searchQuery)"
                                         />
                                         <div
+                                            v-tooltip="entry.value"
                                             class="mt-0.5 text-[11px] leading-relaxed text-[var(--color-text-tertiary)] truncate"
-                                            :title="entry.value"
                                             v-html="
                                                 highlightMatch(
                                                     truncate(entry.value, 50),

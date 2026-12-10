@@ -310,7 +310,7 @@ const deleteHovered = ref(false)
                     <div class="flex min-w-0 items-center gap-1">
                         <span
                             v-if="groupKind === 'duplicate'"
-                            :title="groupStatus"
+                            v-tooltip="groupStatus"
                             class="line-clamp-2 text-sm text-[var(--color-text-tertiary)]"
                             >{{ groupStatus }}</span
                         >
@@ -577,7 +577,7 @@ const deleteHovered = ref(false)
                 <div class="flex min-w-0 flex-col gap-0.5">
                     <span
                         v-if="groupKind === 'duplicate'"
-                        :title="localPath"
+                        v-tooltip="localPath"
                         class="truncate text-sm text-[var(--color-text-tertiary)]"
                         >{{ installationSource }} · {{ localPath }}</span
                     >
@@ -633,8 +633,8 @@ const deleteHovered = ref(false)
                     <div class="flex min-w-0 items-center gap-1">
                         <span
                             v-if="project.description"
+                            v-tooltip="project.description"
                             class="truncate text-sm leading-5 text-[var(--color-text-tertiary)]"
-                            :title="project.description"
                         >
                             {{ project.description }}
                         </span>

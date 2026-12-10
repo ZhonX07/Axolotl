@@ -32,9 +32,9 @@ const title = computed(() => {
 
 <template>
     <span
+        v-tooltip="title"
         data-game-directory-badge
         class="inline-flex min-w-0 max-w-full items-center gap-1 rounded-md bg-surface-4 px-1.5 py-0.5 text-xs font-medium leading-4 text-[var(--color-text-tertiary)]"
-        :title="title"
     >
         <FolderIcon class="size-3 shrink-0" aria-hidden="true" />
         <span class="truncate">{{ label }}</span>

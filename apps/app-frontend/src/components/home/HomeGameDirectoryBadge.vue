@@ -31,10 +31,10 @@ const { width } = useElementSize(badge)
         <!-- The metadata line is the containing block; the badge keeps its place in the row. -->
         <span
             v-if="directory.path"
+            v-tooltip="directory.path"
             class="home-directory-reveal absolute inset-y-0 left-0 inline-flex min-w-0 items-center gap-1 overflow-hidden rounded-md bg-[var(--surface-4-opaque)] px-1.5 py-0.5 text-xs font-medium leading-4 text-[var(--color-text-tertiary)]"
             :class="{ 'is-expanded': expanded }"
             :style="{ '--badge-width': `${width}px` }"
-            :title="directory.path"
             aria-hidden="true"
         >
             <FolderIcon class="size-3 shrink-0" />

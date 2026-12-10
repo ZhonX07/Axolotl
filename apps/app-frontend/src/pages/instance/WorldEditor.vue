@@ -225,8 +225,8 @@
                                     class="size-2 shrink-0 rounded-full bg-brand"
                                 />
                                 <span
+                                    v-tooltip="rule.key"
                                     class="truncate font-medium text-[var(--color-text-primary)]"
-                                    :title="rule.key"
                                 >
                                     {{ rule.label }}
                                 </span>

@@ -99,8 +99,8 @@ const action = computed(() => {
             />
             <div class="min-w-0 flex-1">
                 <h3
+                    v-tooltip="server.name"
                     class="m-0 line-clamp-2 break-all text-base font-semibold leading-6 text-[var(--color-text-primary)]"
-                    :title="server.name"
                 >
                     {{ server.name }}
                 </h3>

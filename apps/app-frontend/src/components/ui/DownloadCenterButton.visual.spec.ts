@@ -1,11 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Axolotl Team
 // SPDX-License-Identifier: GPL-3.0-only
 
+import '@modrinth/ui/directives/tooltip-styles.ts'
+
+import { tooltipDirective } from '@modrinth/ui/directives/tooltip.ts'
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
 import { ref } from 'vue'
 
 import type { InstallJobSnapshot } from '@/helpers/install'
+import { waitFor } from '@/test/visual-harness'
 
 import DownloadCenterButton from './DownloadCenterButton.vue'
 
@@ -45,7 +49,7 @@ vi.mock('@modrinth/ui', async () => {
     }
 })
 
-it('uses named batch titles in the trigger, menu and progress accessibility label', () => {
+it('uses named batch titles in the trigger, menu and progress accessibility label', async () => {
     fixture.manager = {
         initializationState: ref('ready'),
         activeJobs: ref([
@@ -63,10 +67,20 @@ it('uses named batch titles in the trigger, menu and progress accessibility labe
         ]),
         legacyDownloads: ref([]),
     }
-    const wrapper = mount(DownloadCenterButton, { global: { directives: { tooltip: () => {} } } })
+    const wrapper = mount(DownloadCenterButton, {
+        attachTo: document.body,
+        global: { directives: { tooltip: tooltipDirective } },
+    })
     try {
         const title = 'Install content: Sodium (2 items)'
-        expect(wrapper.get('[title]').attributes('title')).toBe(title)
+        const trigger = wrapper.get('button[aria-label="Downloads"]').element
+        expect(trigger.hasAttribute('title')).toBe(false)
+        trigger.dispatchEvent(new MouseEvent('mouseenter'))
+        await waitFor(() => !!trigger.getAttribute('aria-describedby'), {
+            label: 'download tooltip',
+        })
+        const tooltip = document.getElementById(trigger.getAttribute('aria-describedby')!)
+        expect(tooltip?.textContent).toBe(title)
         expect(wrapper.get('[role="progressbar"]').attributes('aria-label')).toBe(title)
         expect(wrapper.text().split(title)).toHaveLength(3)
         expect(wrapper.text()).not.toContain('Install resources')

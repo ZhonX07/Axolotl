@@ -513,8 +513,8 @@ onBeforeUnmount(() => {
                     <div
                         v-for="(item, index) in visibleLoot"
                         :key="`${item.id}-${index}`"
+                        v-tooltip="`${itemLabel?.(item.id) ?? item.id} ×${item.count}`"
                         class="relative flex aspect-square min-w-0 items-center justify-center rounded-sm bg-surface-3"
-                        :title="`${itemLabel?.(item.id) ?? item.id} ×${item.count}`"
                     >
                         <img
                             v-if="itemImages?.[item.id]"

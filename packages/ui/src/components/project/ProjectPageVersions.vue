@@ -85,7 +85,6 @@
                     :to="versionLink?.(version)"
                     class="flex min-w-0 flex-col gap-1 w-fit"
                     :link-class="versionLink ? 'focus-visible:underline' : ''"
-                    :title="`${version.version_number} - ${version.name}`"
                 >
                     <div class="flex min-w-0 items-center gap-2">
                         <div
@@ -294,9 +293,10 @@
             <SmartClickable class="group">
                 <template v-if="versionLink" #clickable>
                     <AutoLink
+                        v-tooltip="`${version.version_number} - ${version.name}`"
                         :to="versionLink(version)"
                         class="rounded-xl outline-none no-click-animation custom-focus-indicator"
-                        :title="`${version.version_number} - ${version.name}`"
+                        :aria-label="`${version.version_number} - ${version.name}`"
                     ></AutoLink>
                 </template>
                 <div
