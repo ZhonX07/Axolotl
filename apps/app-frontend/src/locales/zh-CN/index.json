@@ -17837,9 +17837,6 @@
   "app.settings.storage.scanItems": {
     "message": "已检查 {count, number} 个项目"
   },
-  "app.settings.storage.scanSections": {
-    "message": "{completed} / {total} 个扫描区域"
-  },
   "app.settings.storage.scanning": {
     "message": "正在扫描存储…"
   },
